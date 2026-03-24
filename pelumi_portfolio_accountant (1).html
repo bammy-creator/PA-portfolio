@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pelumi Bammeke — Your Next PA</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0f1e;
+  --ink2:#1c2a3a;
+  --slate:#3d5166;
+  --mist:#7a90a4;
+  --gold:#c49a45;
+  --gold2:#e8c47a;
+  --paper:#f8f6f2;
+  --white:#ffffff;
+  --rule:#ddd7cc;
+  --green:#2d6a4f;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.65;cursor:none}
+
+/* custom cursor */
+.cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .15s,width .2s,height .2s,opacity .2s;
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1px solid rgba(196,154,69,0.4);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:transform .08s linear,width .2s,height .2s,opacity .3s;
+}
+body:hover .cursor{opacity:1}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  height:56px;padding:0 6%;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(248,246,242,0.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-logo{
+  font-family:'Libre Baskerville',serif;
+  font-size:1rem;color:var(--ink);letter-spacing:0.01em;
+}
+.nav-logo span{color:var(--gold)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--mist);
+  text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--ink)}
+.nav-cta{
+  background:var(--ink);color:var(--gold2);
+  padding:0.45rem 1.2rem;font-size:0.72rem;
+  font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--slate)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:55% 45%;
+  background:var(--ink);
+  padding-top:56px;
+  overflow:hidden;position:relative;
+}
+/* subtle grid texture */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(196,154,69,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(196,154,69,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:7% 6% 7% 8%;position:relative;z-index:1;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  font-size:0.68rem;font-weight:600;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--gold);
+  margin-bottom:2rem;
+}
+.hero-tag::before{content:'';width:28px;height:1px;background:var(--gold)}
+.hero-h1{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(2.4rem,4.5vw,4rem);
+  font-weight:400;color:var(--white);
+  line-height:1.08;margin-bottom:1rem;
+}
+.hero-h1 em{font-style:italic;color:var(--gold2)}
+.hero-sub{
+  font-size:0.82rem;font-weight:400;
+  color:rgba(255,255,255,0.35);
+  letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:2.5rem;
+}
+.hero-promise{
+  font-size:1rem;font-weight:300;
+  color:rgba(255,255,255,0.72);
+  line-height:1.8;max-width:440px;
+  border-left:2px solid var(--gold);
+  padding-left:1.2rem;margin-bottom:3rem;
+}
+.hero-promise strong{color:var(--white);font-weight:500}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-gold{
+  background:var(--gold);color:var(--ink);
+  padding:0.8rem 2rem;font-size:0.78rem;font-weight:600;
+  letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:background .2s,transform .15s;display:inline-block;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{
+  border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.6);
+  padding:0.8rem 2rem;font-size:0.78rem;font-weight:400;
+  letter-spacing:0.08em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:border-color .2s,color .2s;display:inline-block;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.5);color:var(--white)}
+
+/* hero right — numbers */
+.hero-right{
+  display:flex;flex-direction:column;
+  justify-content:center;padding:7% 8% 7% 4%;
+  position:relative;z-index:1;
+  border-left:1px solid rgba(255,255,255,0.06);
+}
+.hero-right-label{
+  font-size:0.65rem;font-weight:600;letter-spacing:0.2em;
+  text-transform:uppercase;color:rgba(255,255,255,0.2);
+  margin-bottom:2.5rem;
+}
+.stat-stack{display:flex;flex-direction:column;gap:0}
+.stat-row{
+  padding:1.6rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:baseline;gap:1rem;
+}
+.stat-row:last-child{border-bottom:none}
+.stat-n{
+  font-family:'Libre Baskerville',serif;
+  font-size:2.8rem;font-weight:400;
+  color:var(--gold2);line-height:1;flex-shrink:0;
+  min-width:90px;
+}
+.stat-text{
+  font-size:0.82rem;font-weight:300;
+  color:rgba(255,255,255,0.45);line-height:1.5;
+}
+.stat-text strong{color:rgba(255,255,255,0.7);font-weight:500;display:block}
+
+/* PROBLEM SECTION */
+.problem{
+  background:var(--gold);
+  padding:60px 8%;
+  text-align:center;
+}
+.problem p{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.1rem,2vw,1.5rem);
+  font-weight:400;font-style:italic;
+  color:var(--ink);line-height:1.7;
+  max-width:780px;margin:0 auto;
+}
+.problem p strong{font-style:normal;font-weight:700}
+
+/* WHAT I OFFER */
+.offer{background:var(--white);padding:90px 8%}
+.offer-inner{max-width:1000px;margin:0 auto}
+.section-eyebrow{
+  font-size:0.67rem;font-weight:600;letter-spacing:0.2em;
+  text-transform:uppercase;color:var(--gold);margin-bottom:0.6rem;
+}
+.section-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:clamp(1.6rem,2.8vw,2.3rem);
+  font-weight:400;color:var(--ink);
+  margin-bottom:3.5rem;line-height:1.2;
+}
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.offer-card{
+  padding:2.2rem;
+  border:1px solid var(--rule);border-radius:4px;
+  position:relative;overflow:hidden;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.offer-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 16px 40px rgba(10,15,30,0.08);
+  border-color:var(--gold);
+}
+.offer-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:3px;
+  background:var(--gold);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .3s;
+}
+.offer-card:hover::after{transform:scaleX(1)}
+.offer-num{
+  font-family:'Libre Baskerville',serif;
+  font-size:3rem;font-weight:700;
+  color:rgba(196,154,69,0.12);
+  line-height:1;margin-bottom:1rem;
+}
+.offer-title{
+  font-size:0.95rem;font-weight:600;
+  color:var(--ink);margin-bottom:0.9rem;
+  line-height:1.3;
+}
+.offer-body{
+  font-size:0.84rem;font-weight:300;
+  color:var(--slate);line-height:1.75;
+}
+.offer-body strong{font-weight:600;color:var(--ink2)}
+
+/* PROOF */
+.proof{background:var(--paper);padding:90px 8%}
+.proof-inner{max-width:1000px;margin:0 auto}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:0}
+.proof-card{
+  background:var(--white);
+  border:1px solid var(--rule);border-radius:4px;
+  padding:2rem;
+  transition:transform .2s,box-shadow .2s;
+}
+.proof-card:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(10,15,30,0.07)}
+.proof-badge{
+  display:inline-block;
+  font-size:0.65rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--gold);
+  background:rgba(196,154,69,0.08);
+  border:1px solid rgba(196,154,69,0.2);
+  padding:0.2rem 0.65rem;border-radius:2px;
+  margin-bottom:1rem;
+}
+.proof-title{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.1rem;color:var(--ink);
+  margin-bottom:0.5rem;line-height:1.3;
+}
+.proof-body{
+  font-size:0.84rem;color:var(--slate);
+  font-weight:300;line-height:1.7;
+  margin-bottom:1.2rem;
+}
+.proof-stat{
+  padding-top:1rem;border-top:1px solid var(--rule);
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+}
+.ps-n{
+  font-family:'Libre Baskerville',serif;
+  font-size:1.6rem;color:var(--gold);line-height:1;
+}
+.ps-l{font-size:0.72rem;color:var(--mist);line-height:1.4;margin-top:0.2rem}
+
+/* WHY ME */
+.why{
+  background:var(--ink);padding:90px 8%;
+}
+.why-inner{max-width:1000px;margin:0 auto}
+.why .section-title{color:var(--white)}
+.why .section-eyebrow{color:var(--gold2)}
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:0}
+.why-item{
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.5rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:4px;
+  transition:background .2s;
+}
+.why-item:hover{background:rgba(255,255,255,0.07)}
+.why-icon{
+  font-size:1.4rem;flex-shrink:0;margin-top:2px;
+}
+.why-text strong{
+  display:block;font-size:0.88rem;font-weight:600;
+  color:var(--white);margin-bottom:0.35rem;
+}
+.why-text span{
+  font-size:0.81rem;font-weight:300;
+  color:rgba(255,255,255,0.45);line-height:1.6;
+}
+
+/* CONTACT */
+.contact{background:var(--white);padding:90px 8%}
+.contact-inner{
+  max-width:640px;margin:0 auto;text-align:center;
+}
+.contact .section-title{text-align:center;margin-bottom:0.6rem}
+.contact-sub{
+  font-size:0.9rem;font-weight:300;
+  color:var(--slate);margin-bottom:3rem;line-height:1.7;
+}
+form{display:flex;flex-direction:column;gap:1rem;text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+label{
+  font-size:0.72rem;font-weight:600;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--slate);
+  display:block;margin-bottom:0.4rem;
+}
+input,textarea,select{
+  width:100%;padding:0.85rem 1rem;
+  border:1px solid var(--rule);border-radius:3px;
+  font-family:'Jost',sans-serif;font-size:0.9rem;
+  color:var(--ink);background:var(--paper);
+  outline:none;transition:border-color .2s;
+  resize:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+textarea{height:140px}
+.form-submit{
+  background:var(--ink);color:var(--gold2);
+  padding:1rem 2.5rem;font-size:0.82rem;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  border:none;border-radius:2px;cursor:none;
+  width:100%;transition:background .2s;
+  font-family:'Jost',sans-serif;
+}
+.form-submit:hover{background:var(--slate)}
+.form-note{
+  font-size:0.75rem;color:var(--mist);
+  text-align:center;margin-top:0.5rem;
+  line-height:1.5;
+}
+.success-msg{
+  display:none;
+  background:rgba(45,106,79,0.08);
+  border:1px solid rgba(45,106,79,0.25);
+  border-radius:4px;padding:1.2rem;
+  text-align:center;
+  font-size:0.88rem;color:var(--green);font-weight:500;
+}
+
+/* FOOTER */
+footer{
+  background:var(--ink);
+  border-top:1px solid rgba(255,255,255,0.05);
+  padding:2.5rem 8%;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.foot-left{
+  font-family:'Libre Baskerville',serif;
+  font-size:0.95rem;color:rgba(255,255,255,0.4);
+}
+.foot-links{display:flex;gap:1.5rem}
+.foot-links a{
+  font-size:0.75rem;color:rgba(255,255,255,0.25);
+  text-decoration:none;transition:color .2s;
+}
+.foot-links a:hover{color:var(--gold2)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:none}
+}
+.hero-left>*{animation:fadeUp .7s ease both}
+.hero-tag{animation-delay:.1s}
+.hero-h1{animation-delay:.2s}
+.hero-sub{animation-delay:.28s}
+.hero-promise{animation-delay:.36s}
+.hero-btns{animation-delay:.44s}
+.stat-row{animation:fadeUp .6s ease both}
+.stat-row:nth-child(1){animation-delay:.3s}
+.stat-row:nth-child(2){animation-delay:.4s}
+.stat-row:nth-child(3){animation-delay:.5s}
+.stat-row:nth-child(4){animation-delay:.6s}
+
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .offer-grid{grid-template-columns:1fr}
+  .proof-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nav-links,.nav-cta{display:none}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<nav>
+  <div class="nav-logo">Pelumi <span>Bammeke</span></div>
+  <ul class="nav-links">
+    <li><a href="#offer">What I Offer</a></li>
+    <li><a href="#proof">My Track Record</a></li>
+    <li><a href="#why">Why Me</a></li>
+    <li><a href="#contact">Get In Touch</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's Talk</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Available Now · Wolverhampton</div>
+    <h1 class="hero-h1">Your office.<br/>Running<br/><em>without you.</em></h1>
+    <p class="hero-sub">PA & Office Coordinator · Accounting Practice</p>
+    <p class="hero-promise">
+      Your clients miss deadlines. Fines stack up. Admin builds. You need someone who <strong>runs the operation independently</strong> and not someone who waits to be told what to do.
+    </p>
+    <div class="hero-btns">
+      <a href="#offer" class="btn-gold">See What I Offer</a>
+      <a href="#contact" class="btn-outline">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-label">By the numbers</div>
+    <div class="stat-stack">
+      <div class="stat-row">
+        <div class="stat-n">6+</div>
+        <div class="stat-text"><strong>Years working independently</strong>in complex, high-responsibility environments</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-n">600+</div>
+        <div class="stat-text"><strong>People coordinated</strong>as sole operational manager across 40+ nationalities</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-n">10</div>
+        <div class="stat-text"><strong>Live cases managed</strong>simultaneously with zero missed deadlines in regulated care</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-n">1st</div>
+        <div class="stat-text"><strong>Class Honours degree</strong>demonstrating the intelligence and rigour this role demands</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM BAR -->
+<div class="problem">
+  <p>"Every accounting practice depends on two things: <strong>clients staying compliant</strong> and <strong>the office staying organised.</strong> When either slips, you carry the weight alone. I'm here to take that weight off entirely."</p>
+</div>
+
+<!-- WHAT I OFFER -->
+<section class="offer" id="offer">
+  <div class="offer-inner">
+    <div class="section-eyebrow">What I Bring</div>
+    <h2 class="section-title">Three things your practice needs</h2>
+    <div class="offer-grid">
+
+      <div class="offer-card">
+        <div class="offer-num">01</div>
+        <div class="offer-title">Client Deadline & Compliance Management</div>
+        <div class="offer-body">
+          Your clients forget filing dates. That costs them money and costs you credibility. I will build and maintain a <strong>proactive deadline tracking system</strong>. Every client flagged in advance, every reminder sent before it becomes a problem.
+          <br/><br/>
+          I've tracked live caseloads of 10+ individuals simultaneously with zero missed statutory deadlines in regulated environments. I'll bring the same discipline to your client base.
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-num">02</div>
+        <div class="offer-title">Running the Office When You're Not There</div>
+        <div class="offer-body">
+          You shouldn't have to be present for the practice to function. I have acted on behalf of organisations independently. Managing correspondence with external agencies, making decisions within scope, and briefing principals clearly on return.
+          <br/><br/>
+          As Activity Manager for 600+ students, I was <strong>the operation</strong> when the principal was unavailable. Your office will be in capable hands.
+        </div>
+      </div>
+
+      <div class="offer-card">
+        <div class="offer-num">03</div>
+        <div class="offer-title">Organisation, GDPR, AI & Systems</div>
+        <div class="offer-body">
+          Confidential client files, proper folder structures, appointment management, and full GDPR compliance. I have handled sensitive data in regulated settings throughout my career. <strong>Everything in its place, always.</strong>
+          <br/><br/>
+          I also bring working knowledge of <strong>building AI assistants and structured models</strong>. Understanding how to set them up in a way that keeps client data protected and information confidentiality intact. That means your practice can benefit from modern tools without cutting corners on compliance.
+          <br/><br/>
+          Proficient in Microsoft Office (Word, Excel, Outlook, Teams). I build systems that make the practice easier to run. I learn new tools quickly.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div class="proof-inner">
+    <div class="section-eyebrow">Track Record</div>
+    <h2 class="section-title">What I have already delivered</h2>
+    <div class="proof-grid">
+
+      <div class="proof-card">
+        <div class="proof-badge">Operations · 2024</div>
+        <div class="proof-title">Activity & Excursion Manager — 600+ Students</div>
+        <div class="proof-body">Took sole operational ownership of a residential summer programme. Coordinated transport, accommodation, scheduling, and a team of 25 staff. When issues arose, I resolved them. The principal did not need to be called.</div>
+        <div class="proof-stat">
+          <div><div class="ps-n">25</div><div class="ps-l">staff managed directly</div></div>
+          <div><div class="ps-n">40+</div><div class="ps-l">nationalities coordinated</div></div>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-badge">Caseload Management · 2024–2025</div>
+        <div class="proof-title">YOTS Support Officer — Regulated Caseload</div>
+        <div class="proof-body">Managed 10 live cases simultaneously in an Ofsted-regulated environment. Every deadline tracked, every appointment logged, every correspondence handled independently. Acted as primary contact with social workers, police, and colleges when managers were unavailable.</div>
+        <div class="proof-stat">
+          <div><div class="ps-n">10</div><div class="ps-l">live cases, zero missed deadlines</div></div>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-badge">International Project · 2023–2025</div>
+        <div class="proof-title">IOC-Funded Programme — $10,000 Budget</div>
+        <div class="proof-body">Advised on a $10,000 international programme. Reviewed budgets, guided resource allocation, and tracked outcomes. Helped scale the programme from a small pilot to reach 2,000+ people across 22 schools. Delivered on time and within budget.</div>
+        <div class="proof-stat">
+          <div><div class="ps-n">2k+</div><div class="ps-l">people reached</div></div>
+          <div><div class="ps-n">22</div><div class="ps-l">schools engaged</div></div>
+        </div>
+      </div>
+
+      <div class="proof-card">
+        <div class="proof-badge">National Competition · 2024</div>
+        <div class="proof-title">FA BUCS Women's Leadership — Won National Pitch</div>
+        <div class="proof-body">Selected onto a competitive national cohort. Co-developed a structured proposal with a fixed budget, presented to a senior FA panel, and won. The FA adopted our research and frameworks into their own national delivery programme.</div>
+        <div class="proof-stat">
+          <div><div class="ps-n">Won</div><div class="ps-l">proposal adopted by the FA nationally</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section class="why" id="why">
+  <div class="why-inner">
+    <div class="section-eyebrow">Why Pelumi</div>
+    <h2 class="section-title" style="color:var(--white);margin-bottom:2.5rem">What makes me different</h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon">🧠</div>
+        <div class="why-text">
+          <strong>Genuinely intelligent. First Class degree</strong>
+          <span>I don't just follow instructions. I understand the why behind a task and make better decisions because of it. Your practice will benefit from that.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🔒</div>
+        <div class="why-text">
+          <strong>GDPR & information confidentiality — built in, not bolted on</strong>
+          <span>I have handled sensitive personal data in regulated environments throughout my career. I also understand how to build and structure AI assistants in a way that keeps client data protected. Your practice can adopt modern tools without compromising compliance.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">⚡</div>
+        <div class="why-text">
+          <strong>Independent. Not a hand-holder</strong>
+          <span>I identify what needs doing before being asked. You won't spend time managing me. You'll spend it doing the work only you can do.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📈</div>
+        <div class="why-text">
+          <strong>Progressive and ambitious</strong>
+          <span>I'm completing an MSc and I want to grow with your practice, not just fill a role. You'll get someone who brings more value the longer they stay.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">📍</div>
+        <div class="why-text">
+          <strong>Local, reliable, and immediately available</strong>
+          <span>25 minutes away. No transport barriers. 4 days a week. Enhanced DBS already cleared. I can start as soon as you need me.</span>
+        </div>
+      </div>
+      <div class="why-item">
+        <div class="why-icon">🤝</div>
+        <div class="why-text">
+          <strong>References available upon request</strong>
+          <span>Character references are available on request. This portfolio gives you an idea of what I can do.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="section-eyebrow" style="text-align:center">Get In Touch</div>
+    <h2 class="section-title">Let's have the conversation</h2>
+    <p class="contact-sub">Whether you want to discuss the role, ask questions, or simply say you have seen this. I would love to hear from you. I will respond within 24 hours.</p>
+
+    <form id="contactForm" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div>
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="e.g. John Smith" required/>
+        </div>
+        <div>
+          <label for="email">Your Email</label>
+          <input type="email" id="email" placeholder="your@email.com" required/>
+        </div>
+      </div>
+      <div>
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="e.g. PA Role Discussion"/>
+      </div>
+      <div>
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell me what you're thinking..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message</button>
+      <p class="form-note">Or reach me directly: <strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="04466569697d2a6b6871736574616871696d446369656d682a676b69">[email&#160;protected]</a></strong> · <strong>07496 059 806</strong></p>
+    </form>
+    <div class="success-msg" id="successMsg">
+      ✓ &nbsp; Message sent. I will be in touch within 24 hours. Thank you.
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-left">Pelumi Bammeke · Wolverhampton, UK · 2026</div>
+  <div class="foot-links">
+    <a href="/cdn-cgi/l/email-protection#f9bb98949480d796958c8e98899c958c9490b99e94989095d79a9694">Email</a>
+    <a href="tel:07496059806">Call</a>
+    <a href="https://linkedin.com/in/oluwapelumi-bammeke" target="_blank">LinkedIn</a>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('a,button,input,textarea').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1.8)';
+    ring.style.opacity='0';
+  });
+  el.addEventListener('mouseleave',()=>{
+    cursor.style.transform='translate(-50%,-50%) scale(1)';
+    ring.style.opacity='1';
+  });
+});
+
+
+// Contact form — opens mailto as fallback
+function handleSubmit(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const subject = document.getElementById('subject').value || 'PA Role Enquiry';
+  const message = document.getElementById('message').value;
+  const body = encodeURIComponent(`From: ${name} (${email}
